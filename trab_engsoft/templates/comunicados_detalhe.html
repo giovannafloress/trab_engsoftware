@@ -1,0 +1,36 @@
+{% extends "home.html" %}
+
+{% block body %}
+<!-- ================= TELA 3: DETALHE DO COMUNICADO ================= -->
+    <section class="tela" id="detalhe">
+      <header>
+        <div class="topo">
+          <div class="perfil">
+            <div class="avatar">{{ usuario[0] }}</div>
+            <div><b>{{ nome_completo }}</b><small>Bloco {{ bloco }} · Apto {{ apto }}</small></div>
+          </div>
+          <a class="sininho" href="#avisos" aria-label="Notificações">
+            <!-- sininho vetorial -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <i>{{ num_notificacoes }}</i>
+          </a>
+        </div>
+        <h1>Comunicado</h1>
+      </header>
+
+      <!-- implementar -->
+      <main class="detalhe">
+        <a class="botao-voltar" href="{{ url_for('comunicados') }}">‹ Voltar</a>
+        <div class="linha-tags">
+          <span class="etiqueta recente">Recente</span>
+          <span class="etiqueta destino">Todo o condomínio</span>
+        </div>
+        <h1>Manutenção da caixa d’água</h1>
+        <div class="metadados">Por Marta Almeida · 23 nov 2026</div>
+        <div class="texto-comunicado">
+          <p>Na quinta-feira, das 9h às 14h, haverá interrupção no abastecimento para limpeza semestral da caixa d’água.</p>
+          <p>Recomendamos armazenar água com antecedência. Agradecemos a compreensão!</p>
+        </div>
+      </main>
+    </section>
+{% endblock %}

@@ -1,0 +1,101 @@
+{% extends "home.html" %}
+
+{% block body %}
+<!-- ================= TELA 4: NOVO COMUNICADO (SÍNDICO) ================= -->
+    <section class="tela" id="novo">
+      <header>
+        <div class="topo">
+          <div class="perfil">
+            <div class="avatar">M</div>
+            <div><b>Marta Almeida</b><small>Síndica</small></div>
+          </div>
+          <a class="sininho" href="{{ url_for('avisos') }}" aria-label="Notificações">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          </a>
+        </div>
+        <h1>Novo comunicado</h1>
+        <p>Escolha o público e publique</p>
+      </header>
+
+      <main>
+        <form id="formulario" action="{{ url_for('comunicados') }}" method="post">
+          <a class="botao-voltar" href="{{ url_for('comunicados') }}">‹ Cancelar</a>
+
+          <label class="rotulo" for="campo-titulo" style="margin-top:0">Título</label>
+          <input type="text" id="campo-titulo" name="titulo" maxlength="90" placeholder="Ex.: Limpeza da caixa d’água" required>
+
+          <label class="rotulo" for="campo-conteudo">Conteúdo</label>
+          <textarea id="campo-conteudo" name="conteudo" placeholder="Escreva o comunicado para os moradores…" required></textarea>
+
+          <label class="rotulo">Quem vai receber?</label>
+          <div class="seletor-segmentado" role="radiogroup">
+            <input type="radio" name="tipo_publico" value="todos" id="opcao-todos" checked>
+            <label for="opcao-todos">Todos</label>
+
+            <input type="radio" name="tipo_publico" value="bloco" id="opcao-bloco">
+            <label for="opcao-bloco">Bloco</label>
+
+            <input type="radio" name="tipo_publico" value="unidade" id="opcao-unidade">
+            <label for="opcao-unidade">Unidade</label>
+          </div>
+
+          <div class="campo-condicional bloco">
+            <label class="rotulo" for="campo-bloco">Bloco</label>
+            <select id="campo-bloco" name="bloco_destino">
+              <option value="">Selecione…</option>
+              <option value="A">Bloco A</option>
+              <option value="B">Bloco B</option>
+              <option value="C">Bloco C</option>
+            </select>
+          </div>
+
+          <div class="campo-condicional unidade">
+            <label class="rotulo" for="campo-unidade">Unidade</label>
+            <select id="campo-unidade" name="unidade_destino">
+              <option value="">Selecione…</option>
+              <optgroup label="Bloco A">
+                <option value="A-101">A-101</option>
+                <option value="A-102">A-102</option>
+                <option value="A-201">A-201</option>
+                <option value="A-202">A-202</option>
+              </optgroup>
+              <optgroup label="Bloco B">
+                <option value="B-101">B-101</option>
+                <option value="B-102">B-102</option>
+                <option value="B-201">B-201</option>
+                <option value="B-202">B-202</option>
+              </optgroup>
+              <optgroup label="Bloco C">
+                <option value="C-101">C-101</option>
+                <option value="C-102">C-102</option>
+                <option value="C-201">C-201</option>
+                <option value="C-202">C-202</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="dica-publico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Os moradores do público escolhido serão notificados
+          </div>
+
+          <div class="acoes-formulario">
+            <a class="botao" href="#confirmar">Publicar comunicado</a>
+            <a class="botao secundario" href="{{ url_for('comunicados') }}">Salvar rascunho</a>
+          </div>
+
+          <!-- Modal de confirmação -->
+          <div class="fundo-modal centralizado" id="confirmar">
+            <div class="painel">
+              <h3>Publicar agora?</h3>
+              <p>O comunicado será enviado ao público escolhido e os moradores serão notificados. Essa ação não pode ser desfeita.</p>
+              <button type="submit" class="botao">Sim, publicar</button>
+              <a class="botao secundario" href="#novo">Voltar e revisar</a>
+            </div>
+          </div>
+        </form>
+      </main>
+    </section>
+
+
+{% endblock %}

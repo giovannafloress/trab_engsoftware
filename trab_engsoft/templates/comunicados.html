@@ -1,0 +1,65 @@
+{% extends "home.html" %}
+
+{% block body %}
+<!-- ================= TELA 2: LISTA DE COMUNICADOS ================= -->
+    <section class="tela" id="comunicados">
+      <header>
+        <div class="topo">
+          <div class="perfil">
+            <div class="avatar">{{ usuario[0] }}</div>
+            <div><b>{{ nome_completo }}</b><small>Bloco {{ bloco }} · Apto {{ apto }}</small></div>
+          </div>
+          <a class="sininho" href="#avisos" aria-label="Notificações">
+            <!-- sininho vetorial -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <i>{{ num_notificacoes }}</i>
+          </a>
+        </div>
+        <h1>Comunicados</h1>
+        <p>Avisos enviados para você</p>
+      </header>
+
+      <main>
+        <div class="lista-comunicados">
+          <!-- implementar class -->
+          <a class="cartao nao-lido" href="{{ url_for('comunicados_detalhe') }}">
+            <div class="linha-tags">
+              <span class="etiqueta recente">Recente</span>
+              <span class="etiqueta destino">Todo o condomínio</span>
+              <span class="data"><i class="ponto-nao-lido"></i> 23 nov 2026</span>
+            </div>
+            <h3>Manutenção da caixa d’água</h3>
+            <p>Na quinta-feira, das 9h às 14h, haverá interrupção no abastecimento para limpeza semestral da caixa d’água.</p>
+          </a>
+
+          <a class="cartao nao-lido" href="{{ url_for('comunicados_detalhe') }}">
+            <div class="linha-tags">
+              <span class="etiqueta destino">Bloco A</span>
+              <span class="data"><i class="ponto-nao-lido"></i> 20 nov 2026</span>
+            </div>
+            <h3>Obras na fachada do Bloco A</h3>
+            <p>A pintura da fachada começa na próxima segunda. Pedimos que janelas voltadas para a rua sejam mantidas fechadas.</p>
+          </a>
+
+          <a class="cartao" href="{{ url_for('comunicados_detalhe') }}">
+            <div class="linha-tags">
+              <span class="etiqueta destino">Todo o condomínio</span>
+              <span class="data">16 nov 2026</span>
+            </div>
+            <h3>Assembleia ordinária de dezembro</h3>
+            <p>Fica convocada a assembleia geral ordinária para o dia 10, às 19h30, no salão de festas.</p>
+          </a>
+
+          <a class="cartao" href="{{ url_for('comunicados_detalhe') }}">
+            <div class="linha-tags">
+              <span class="etiqueta rascunho">Rascunho</span>
+              <span class="etiqueta destino">Bloco B</span>
+              <span class="data">Não publicado</span>
+            </div>
+            <h3>Dedetização das áreas comuns</h3>
+            <p>Visão do síndico: rascunhos aparecem com esta tag e podem ser publicados.</p>
+          </a>
+        </div>
+      </main>
+    </section>
+{% endblock %}

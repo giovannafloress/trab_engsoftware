@@ -20,16 +20,6 @@ def loginAdm():
         return redirect(url_for("home"))
     return render_template("login_adm.html", form=form)
 
-#implementar
-@app.route("/criar_conta", methods=["GET", "POST"])
-def criar_conta():
-    return render_template("criar_conta_morador.html")
-
-#implementar
-@app.route("/criar_conta_adm", methods=["GET", "POST"])
-def criar_conta_adm():
-    return render_template("criar_conta_adm.html")
-
 @app.route("/home")
 def home():
     #implementar pegando do banco de dados

@@ -1,4 +1,4 @@
-from trab_engsoft import app
+from trab_engsoft.init import app
 
 if __name__ == '__main__':
     app.run(debug=True)

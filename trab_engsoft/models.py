@@ -1,4 +1,4 @@
-from trab_engsoft import db
+from trab_engsoft.init import db
 from datetime import datetime
 
 class Morador(db.Model):

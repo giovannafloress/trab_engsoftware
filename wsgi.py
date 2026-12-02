@@ -1,1 +1,1 @@
-from trab_engsoft import app
+from trab_engsoft.init import app

@@ -2,7 +2,7 @@ from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, SubmitField, IntegerField
 from wtforms.validators import DataRequired, Length, Email
 from trab_engsoft.models import Morador, Sindico
-from trab_engsoft import db
+from trab_engsoft.init import db
 
 class MoradorForm(FlaskForm):
     nome = StringField("Nome", validators=[DataRequired()])

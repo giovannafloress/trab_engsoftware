@@ -1,4 +1,4 @@
-from trab_engsoft import app, db
+from trab_engsoft.init import app, db
 from flask import render_template, url_for, request, redirect
 from trab_engsoft.models import Morador, Sindico
 from trab_engsoft.forms import MoradorForm, AdmForm

@@ -6,7 +6,7 @@ class Repositorio_Comunicado:
     def __init__(self, db_config):
         self.db_config = db_config
 
-    #Método auxiliar para transformar a tupla do banco em um objeto Comunicado
+    #Metodo auxiliar para transformar a tupla do banco em um objeto Comunicado
     def _converter_para_objeto(self, linha):
         if not linha:
             return None
@@ -35,18 +35,18 @@ class Repositorio_Comunicado:
             comunicado.id_alvo,
             comunicado.data_publicacao
         )
-        cursor.execute("INSERT INTO comunicado (id_criador, nome_criador, titulo, conteudo, segmentacao, id_alvo, data_publicacao) VALUES (%s, %s, %s, %s, %s, %s, %s)", valores)
+        cursor.execute("INSERT INTO comunicado (id_criador, nome_criador, titulo, conteudo, segmentacao, id_alvo, data_hora_publicacao) VALUES (%s, %s, %s, %s, %s, %s, %s)", valores)
         comunicado.id_comunicado = cursor.lastrowid #retorna o ID gerado
         conn.commit()
         cursor.close()
         conn.close()
 
     #Retorna apenas os comunicados globais, do bloco ou da unidade do morador
-    def listar_comunicados_morador(self, id_conta):
+    def listar_comunicados_morador(self, id_usuario):
         conn = mysql.connector.connect(**self.db_config)
         cursor = conn.cursor()
         #Identifica o bloco e unidade pertencentes à conta
-        cursor.execute("SELECT bloco, unidade FROM conta WHERE id_conta = %s", (id_conta,))
+        cursor.execute("SELECT bloco, unidade FROM usuario WHERE id_usuario = %s", (id_usuario,))
         resultado = cursor.fetchone()
         #Se o morador não existir retorna uma lista vazia
         if not resultado:
@@ -57,12 +57,12 @@ class Repositorio_Comunicado:
         # A consulta avalia 3 condições, todos, bloco (puxa avisos se o alvo for o bloco exato do morador)
         #   e 'unidade' (testa tanto o formato gerado pela f-string, quanto apenas pelo numero da unidade, como "A-101" e "101")
         cursor.execute(
-            "SELECT id_comunicado, id_criador, nome_criador, titulo, conteudo, segmentacao, id_alvo, data_publicacao "
+            "SELECT id_comunicado, id_criador, nome_criador, titulo, conteudo, segmentacao, id_alvo, data_hora_publicacao "
             "FROM comunicado "
-            "WHERE segmentacao = 'todos' "
-            "OR (segmentacao = 'bloco' AND id_alvo = %s) "
-            "OR (segmentacao = 'unidade' AND id_alvo IN (%s, %s)) "
-            "ORDER BY data_publicacao DESC", 
+            "WHERE segmentacao = 'Todos' "
+            "OR (segmentacao = 'Bloco' AND id_alvo = %s) "
+            "OR (segmentacao = 'Unidade' AND id_alvo IN (%s, %s)) "
+            "ORDER BY data_hora_publicacao DESC",
             (bloco, f"{bloco}-{unidade}", unidade)
         )
         registros = cursor.fetchall()
@@ -77,7 +77,7 @@ class Repositorio_Comunicado:
     def buscar_comunicado(self, id_comunicado: int):
         conn = mysql.connector.connect(**self.db_config)
         cursor = conn.cursor()
-        cursor.execute("SELECT id_comunicado, id_criador, nome_criador, titulo, conteudo, segmentacao, id_alvo, data_publicacao " 
+        cursor.execute("SELECT id_comunicado, id_criador, nome_criador, titulo, conteudo, segmentacao, id_alvo, data_hora_publicacao " 
         "FROM comunicado " 
         "WHERE id_comunicado = %s",
         (id_comunicado,))
@@ -90,8 +90,8 @@ class Repositorio_Comunicado:
     def listar_todos(self):
         conn = mysql.connector.connect(**self.db_config)
         cursor = conn.cursor()
-        cursor.execute("SELECT id_comunicado, id_criador, nome_criador, titulo, conteudo, segmentacao, id_alvo, data_publicacao "
-        "FROM comunicado ORDER BY data_publicacao DESC")
+        cursor.execute("SELECT id_comunicado, id_criador, nome_criador, titulo, conteudo, segmentacao, id_alvo, data_hora_publicacao "
+        "FROM comunicado ORDER BY data_hora_publicacao DESC")
         registros = cursor.fetchall()
         cursor.close()
         conn.close()

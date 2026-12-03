@@ -23,11 +23,11 @@ class Servico_de_Notificacoes(Observer):
         alvo = comunicado_atual.id_alvo
         ids = []
         #Analisa a regra de segmentação para descobrir quais moradores devem receber o aviso
-        if segmentacao == 'todos':
+        if segmentacao == 'Todos':
             ids = self.repositorio_morador.obter_todos_ids_moradores()
-        elif segmentacao == 'bloco':
+        elif segmentacao == 'Bloco':
             ids = self.repositorio_morador.obter_ids_moradores_por_bloco(alvo)
-        elif segmentacao == 'unidade':
+        elif segmentacao == 'Unidade':
             ids = self.repositorio_morador.obter_ids_moradores_por_unidade(alvo)
         self.gerar_notificacao_moradores(comunicado_atual, ids)
 

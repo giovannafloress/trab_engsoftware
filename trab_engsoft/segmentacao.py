@@ -1,7 +1,7 @@
 from enum import Enum
 
 class Segmentacao(Enum):
-    TODOS = "todos"
-    BLOCO = "bloco"
-    UNIDADE = "unidade"
+    TODOS = "Todos"
+    BLOCO = "Bloco"
+    UNIDADE = "Unidade"
 #Define a segmentação do público-alvo para os comunicados

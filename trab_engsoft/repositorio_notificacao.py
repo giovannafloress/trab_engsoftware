@@ -6,7 +6,7 @@ class Repositorio_Notificacao:
     def __init__(self, db_config):
         self.db_config = db_config
 
-    #Método auxiliar para transformar a tupla do banco em um objeto Notificacao
+    #Metodo auxiliar para transformar a tupla do banco em um objeto Notificacao
     def _converter_para_objeto(self, linha):
         if not linha:
             return None
@@ -23,7 +23,7 @@ class Repositorio_Notificacao:
         conn = mysql.connector.connect(**self.db_config)
         cursor = conn.cursor()
         cursor.execute(
-            "INSERT INTO notificacao (id_morador, id_comunicado, data_criacao) VALUES (%s, %s, %s)", 
+            "INSERT INTO notificacao (id_usuario, id_comunicado, data_hora_criacao) VALUES (%s, %s, %s)",
             (notificacao.id_morador, notificacao.id_comunicado, notificacao.data_criacao)
         )
         conn.commit()
@@ -44,8 +44,8 @@ class Repositorio_Notificacao:
         conn = mysql.connector.connect(**self.db_config)
         cursor = conn.cursor()
         cursor.execute(
-            "SELECT id_notificacao, id_morador, id_comunicado, data_criacao "
-            "FROM notificacao WHERE id_morador = %s ORDER BY data_criacao DESC", 
+            "SELECT id_notificacao, id_usuario, id_comunicado, data_hora_criacao "
+            "FROM notificacao WHERE id_usuario = %s ORDER BY data_hora_criacao DESC",
             (id_morador,)
         )
         registros = cursor.fetchall()

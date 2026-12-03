@@ -1,12 +1,14 @@
 CREATE DATABASE IF NOT EXISTS condominio;
 USE condominio;
 
-CREATE TABLE IF NOT EXISTS conta (
-    id_conta INT AUTO_INCREMENT PRIMARY KEY,
+CREATE TABLE IF NOT EXISTS usuario (
+    id_usuario INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
-    bloco VARCHAR(10) NULL,           -- NULL se for um síndico externo
-    unidade VARCHAR(10) NULL,         -- NULL se for um síndico externo
-    is_sindico BOOLEAN DEFAULT FALSE  
+    bloco VARCHAR(1) NULL,           -- NULL se for um síndico externo
+    unidade SMALLINT NULL CHECK (unidade BETWEEN 100 AND 399),        -- NULL se for um síndico externo
+    is_sindico BOOLEAN DEFAULT FALSE,
+
+    CHECK (is_sindico = TRUE OR (bloco IS NOT NULL AND unidade IS NOT NULL))
 );
 
 CREATE TABLE IF NOT EXISTS comunicado (
@@ -15,34 +17,27 @@ CREATE TABLE IF NOT EXISTS comunicado (
     nome_criador VARCHAR(100) NOT NULL,
     titulo VARCHAR(150) NOT NULL,
     conteudo TEXT NOT NULL,
-    segmentacao VARCHAR(20) NOT NULL, 
-    id_alvo VARCHAR(10),              
-    data_publicacao DATETIME NOT NULL
-);
+    segmentacao ENUM('Todos', 'Bloco', 'Unidade') NOT NULL,
+    id_alvo VARCHAR(10),
+    data_hora_publicacao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
+    FOREIGN KEY (id_criador) REFERENCES usuario(id_usuario)
+);
 
 CREATE TABLE IF NOT EXISTS notificacao (
     id_notificacao INT AUTO_INCREMENT PRIMARY KEY,
-    id_morador INT NOT NULL,          
+    id_usuario INT NOT NULL, -- Notifica moradores
     id_comunicado INT NOT NULL,
-    data_criacao DATETIME NOT NULL
+    data_hora_criacao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario) ON DELETE CASCADE,
+    FOREIGN KEY (id_comunicado) REFERENCES comunicado (id_comunicado) ON DELETE CASCADE
 );
 
-CREATE TABLE IF NOT EXISTS morador (
-    id_morador INT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR(100) NOT NULL,
-    bloco VARCHAR(10) NOT NULL,           
-    unidade VARCHAR(10) NOT NULL       
-);
 
-INSERT INTO conta (nome, bloco, unidade, is_sindico) VALUES 
-('Marta Almeida', 'A', '101', TRUE),       
-('João Pereira', 'A', '102', FALSE),      
-('Carlos Lage', 'B', '201', FALSE),    
-('Tiago Lima', 'B', '202', FALSE);   
-
-INSERT INTO morador (nome, bloco, unidade) VALUES 
-('Marta Almeida', 'A', '101'),
-('João Pereira', 'A', '102'),
-('Carlos Lage', 'B', '201'),
-('Tiago Lima', 'B', '202');
+INSERT INTO usuario (nome, bloco, unidade, is_sindico) VALUES
+('Marta Almeida', 'A', 101, TRUE),
+('Lucas Pereira', 'A', 102, FALSE),
+('Carlos Lage', 'B', 201, FALSE),
+('Tiago Lima', 'B', 202, FALSE),
+('Bruna Sena', 'C', 102, FALSE);
